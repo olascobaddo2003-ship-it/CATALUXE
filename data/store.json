@@ -1,0 +1,1072 @@
+{
+  "seq": 1001,
+  "orders": [
+    {
+      "id": "d39ee814-0106-444d-b6aa-cc8d0cbdf3ff",
+      "number": "CLX-1001",
+      "createdAt": "2026-12-08T13:00:14.266Z",
+      "status": "placed",
+      "payment": "transfer",
+      "customer": {
+        "name": "fffffffff",
+        "email": "ffffff@gmail.com",
+        "phone": "+2347055095306",
+        "address": "ffffffff",
+        "city": "fffff",
+        "state": "Lagos",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "p-think-big-edition-white",
+          "name": "Think Big Edition- White",
+          "color": "White",
+          "size": "S",
+          "qty": 1,
+          "price": 29999
+        },
+        {
+          "productId": "p-ctx-jersey-navy-blue",
+          "name": "CTX Jersey Navy Blue",
+          "color": "Navy",
+          "size": "S",
+          "qty": 1,
+          "price": 24999
+        },
+        {
+          "productId": "p-cataluxe-premium-tracksuit",
+          "name": "CATALUXE Premium Tracksuit",
+          "color": "Grey / Olive / Brown / Black",
+          "size": "L",
+          "qty": 1,
+          "price": 85000
+        }
+      ],
+      "subtotal": 139998,
+      "shipping": 3500,
+      "total": 143498
+    }
+  ],
+  "drops": [
+    {
+      "id": "d-house",
+      "slug": "the-collection",
+      "code": "01",
+      "name": "The Collection",
+      "story": "The clothes in the Cataluxe WhatsApp catalog.",
+      "status": "live",
+      "hero": "/catalog/think-big-white.jpg",
+      "releasedAt": "2026-12-07"
+    }
+  ],
+  "products": [
+    {
+      "id": "p-think-big-edition-white",
+      "slug": "think-big-edition-white",
+      "name": "Think Big Edition- White",
+      "color": "White",
+      "description": "Think Big Edition- White. White.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 29999,
+      "category": "tops",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/think-big-white.jpg"
+      ],
+      "plate": {
+        "kind": "tee",
+        "swatch": "#f4f1ea",
+        "ink": "#1c1917"
+      },
+      "sizes": [
+        {
+          "size": "S",
+          "stock": 3
+        },
+        {
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "size": "L",
+          "stock": 4
+        },
+        {
+          "size": "XL",
+          "stock": 4
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:28.000Z"
+    },
+    {
+      "id": "p-think-big-edition-black",
+      "slug": "think-big-edition-black",
+      "name": "Think Big Edition- Black",
+      "color": "Black",
+      "description": "Think Big Edition- Black. Black.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 29999,
+      "category": "tops",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/think-big-black.jpg"
+      ],
+      "plate": {
+        "kind": "tee",
+        "swatch": "#161616",
+        "ink": "#f4f1ea"
+      },
+      "sizes": [
+        {
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "size": "L",
+          "stock": 4
+        },
+        {
+          "size": "XL",
+          "stock": 4
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:27.000Z"
+    },
+    {
+      "id": "p-ctx-jersey-navy-blue",
+      "slug": "ctx-jersey-navy-blue",
+      "name": "CTX Jersey Navy Blue",
+      "color": "Navy",
+      "description": "CTX Jersey Navy Blue. Navy.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 24999,
+      "category": "tops",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/jersey-navy.jpg"
+      ],
+      "plate": {
+        "kind": "tee",
+        "swatch": "#1d3d66",
+        "ink": "#f4f1ea"
+      },
+      "sizes": [
+        {
+          "size": "S",
+          "stock": 3
+        },
+        {
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "size": "L",
+          "stock": 4
+        },
+        {
+          "size": "XL",
+          "stock": 4
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:26.000Z"
+    },
+    {
+      "id": "p-ctx-jersey-black",
+      "slug": "ctx-jersey-black",
+      "name": "CTX Jersey Black",
+      "color": "Black",
+      "description": "CTX Jersey Black. Black.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 24999,
+      "category": "tops",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/jersey-black.jpg"
+      ],
+      "plate": {
+        "kind": "tee",
+        "swatch": "#161616",
+        "ink": "#f4f1ea"
+      },
+      "sizes": [
+        {
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "size": "L",
+          "stock": 4
+        },
+        {
+          "size": "XL",
+          "stock": 4
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:25.000Z"
+    },
+    {
+      "id": "p-ctx-jersey-pink",
+      "slug": "ctx-jersey-pink",
+      "name": "CTX Jersey Pink",
+      "color": "Pink",
+      "description": "CTX Jersey Pink. Pink.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 24999,
+      "category": "tops",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/jersey-pink.jpg"
+      ],
+      "plate": {
+        "kind": "tee",
+        "swatch": "#e85aa0",
+        "ink": "#1c1917"
+      },
+      "sizes": [
+        {
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "size": "L",
+          "stock": 4
+        },
+        {
+          "size": "XL",
+          "stock": 4
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:24.000Z"
+    },
+    {
+      "id": "p-ctx-long-sleeve",
+      "slug": "ctx-long-sleeve",
+      "name": "CTX Long Sleeve",
+      "color": "Black",
+      "description": "CTX Long Sleeve. Black.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 35000,
+      "category": "tops",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/long-sleeve.jpg"
+      ],
+      "plate": {
+        "kind": "tee",
+        "swatch": "#161616",
+        "ink": "#f4f1ea"
+      },
+      "sizes": [
+        {
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "size": "L",
+          "stock": 4
+        },
+        {
+          "size": "XL",
+          "stock": 4
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:23.000Z"
+    },
+    {
+      "id": "p-ctx-zip-up-shirt",
+      "slug": "ctx-zip-up-shirt",
+      "name": "CTX Zip up Shirt",
+      "color": "Sand",
+      "description": "CTX Zip up Shirt. Sand.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 45000,
+      "category": "tops",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/zip-sand.jpg"
+      ],
+      "plate": {
+        "kind": "overshirt",
+        "swatch": "#c4b49a",
+        "ink": "#1c1917"
+      },
+      "sizes": [
+        {
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "size": "L",
+          "stock": 4
+        },
+        {
+          "size": "XL",
+          "stock": 4
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:22.000Z"
+    },
+    {
+      "id": "p-ctx-zip-up-shirts",
+      "slug": "ctx-zip-up-shirts",
+      "name": "CTX Zip up Shirts",
+      "color": "Black",
+      "description": "CTX Zip up Shirts. Black.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 45000,
+      "category": "tops",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/zip-black.jpg"
+      ],
+      "plate": {
+        "kind": "overshirt",
+        "swatch": "#161616",
+        "ink": "#f4f1ea"
+      },
+      "sizes": [
+        {
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "size": "L",
+          "stock": 4
+        },
+        {
+          "size": "XL",
+          "stock": 4
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:21.000Z"
+    },
+    {
+      "id": "p-cataluxe-edition-black",
+      "slug": "cataluxe-edition-black",
+      "name": "CATALUXE Edition- Black",
+      "color": "Black",
+      "description": "CATALUXE Edition- Black. Black.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 49999,
+      "category": "tops",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/edition-black.jpg"
+      ],
+      "plate": {
+        "kind": "tee",
+        "swatch": "#161616",
+        "ink": "#f4f1ea"
+      },
+      "sizes": [
+        {
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "size": "L",
+          "stock": 4
+        },
+        {
+          "size": "XL",
+          "stock": 4
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:20.000Z"
+    },
+    {
+      "id": "p-ctx-tank-tops",
+      "slug": "ctx-tank-tops",
+      "name": "CTX Tank Tops",
+      "color": "Black / Stone",
+      "description": "CTX Tank Tops. Black / Stone.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 35000,
+      "category": "tops",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/tanks.jpg"
+      ],
+      "plate": {
+        "kind": "tank",
+        "swatch": "#d7d1c6",
+        "ink": "#1c1917"
+      },
+      "sizes": [
+        {
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "size": "L",
+          "stock": 4
+        },
+        {
+          "size": "XL",
+          "stock": 4
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:19.000Z"
+    },
+    {
+      "id": "p-ctx-sleeveless-top",
+      "slug": "ctx-sleeveless-top",
+      "name": "CTX Sleeveless Top",
+      "color": "Brown / Black / Grey",
+      "description": "CTX Sleeveless Top. Brown / Black / Grey.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 45000,
+      "category": "tops",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/sleeveless.jpg"
+      ],
+      "plate": {
+        "kind": "tank",
+        "swatch": "#8a8478",
+        "ink": "#1c1917"
+      },
+      "sizes": [
+        {
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "size": "L",
+          "stock": 4
+        },
+        {
+          "size": "XL",
+          "stock": 4
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:18.000Z"
+    },
+    {
+      "id": "p-ctx-pleated-set",
+      "slug": "ctx-pleated-set",
+      "name": "CTX Pleated Set",
+      "color": "Brown",
+      "description": "CTX Pleated Set. Brown.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 59999,
+      "category": "outerwear",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/pleated-set.jpg"
+      ],
+      "plate": {
+        "kind": "trouser",
+        "swatch": "#6b4a32",
+        "ink": "#f4f1ea"
+      },
+      "sizes": [
+        {
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "size": "L",
+          "stock": 4
+        },
+        {
+          "size": "XL",
+          "stock": 4
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:17.000Z"
+    },
+    {
+      "id": "p-cataluxe-premium-tracksuit",
+      "slug": "cataluxe-premium-tracksuit",
+      "name": "CATALUXE Premium Tracksuit",
+      "color": "Grey / Olive / Brown / Black",
+      "description": "CATALUXE Premium Tracksuit. Grey / Olive / Brown / Black.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 85000,
+      "category": "outerwear",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/tracksuit.jpg"
+      ],
+      "plate": {
+        "kind": "hoodie",
+        "swatch": "#8a8478",
+        "ink": "#1c1917"
+      },
+      "sizes": [
+        {
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "size": "L",
+          "stock": 3
+        },
+        {
+          "size": "XL",
+          "stock": 4
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:16.000Z"
+    },
+    {
+      "id": "p-sweat-pant",
+      "slug": "sweat-pant",
+      "name": "Sweat Pant",
+      "color": "Black",
+      "description": "Sweat Pant. Black.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 25000,
+      "category": "bottoms",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/sweat-pant.jpg"
+      ],
+      "plate": {
+        "kind": "trouser",
+        "swatch": "#161616",
+        "ink": "#f4f1ea"
+      },
+      "sizes": [
+        {
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "size": "L",
+          "stock": 4
+        },
+        {
+          "size": "XL",
+          "stock": 4
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:15.000Z"
+    },
+    {
+      "id": "p-ctx-snapback-light-blue",
+      "slug": "ctx-snapback-light-blue",
+      "name": "CTX SnapBack",
+      "color": "Light blue",
+      "description": "CTX SnapBack. Light blue.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 14999,
+      "category": "accessories",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/snap-blue.jpg"
+      ],
+      "plate": {
+        "kind": "cap",
+        "swatch": "#7ec8e3",
+        "ink": "#1c1917"
+      },
+      "sizes": [
+        {
+          "size": "OS",
+          "stock": 8
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:14.000Z"
+    },
+    {
+      "id": "p-ctx-snapback-yellow",
+      "slug": "ctx-snapback-yellow",
+      "name": "CTX SnapBack",
+      "color": "Yellow",
+      "description": "CTX SnapBack. Yellow.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 14999,
+      "category": "accessories",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/snap-yellow.jpg"
+      ],
+      "plate": {
+        "kind": "cap",
+        "swatch": "#e2c044",
+        "ink": "#1c1917"
+      },
+      "sizes": [
+        {
+          "size": "OS",
+          "stock": 8
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:13.000Z"
+    },
+    {
+      "id": "p-ctx-snapback-red",
+      "slug": "ctx-snapback-red",
+      "name": "CTX SnapBack",
+      "color": "Red",
+      "description": "CTX SnapBack. Red.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 14999,
+      "category": "accessories",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/snap-red.jpg"
+      ],
+      "plate": {
+        "kind": "cap",
+        "swatch": "#c5362b",
+        "ink": "#f4f1ea"
+      },
+      "sizes": [
+        {
+          "size": "OS",
+          "stock": 8
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:12.000Z"
+    },
+    {
+      "id": "p-ctx-snapback-navy",
+      "slug": "ctx-snapback-navy",
+      "name": "CTX SnapBack",
+      "color": "Navy",
+      "description": "CTX SnapBack. Navy.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 14999,
+      "category": "accessories",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/snap-navy.jpg"
+      ],
+      "plate": {
+        "kind": "cap",
+        "swatch": "#1a2744",
+        "ink": "#f4f1ea"
+      },
+      "sizes": [
+        {
+          "size": "OS",
+          "stock": 8
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:11.000Z"
+    },
+    {
+      "id": "p-cataluxe-crew-socks-white",
+      "slug": "cataluxe-crew-socks-white",
+      "name": "CATALUXE Crew Socks",
+      "color": "White",
+      "description": "CATALUXE Crew Socks. White.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 15000,
+      "category": "accessories",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/socks-white.jpg"
+      ],
+      "plate": {
+        "kind": "short",
+        "swatch": "#f4f1ea",
+        "ink": "#1c1917"
+      },
+      "sizes": [
+        {
+          "size": "OS",
+          "stock": 8
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:10.000Z"
+    },
+    {
+      "id": "p-cataluxe-crew-socks",
+      "slug": "cataluxe-crew-socks",
+      "name": "CATALUXE Crew Socks",
+      "color": "Black",
+      "description": "CATALUXE Crew Socks. Black.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 9999,
+      "category": "accessories",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/socks-black.jpg"
+      ],
+      "plate": {
+        "kind": "short",
+        "swatch": "#161616",
+        "ink": "#f4f1ea"
+      },
+      "sizes": [
+        {
+          "size": "OS",
+          "stock": 8
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:09.000Z"
+    },
+    {
+      "id": "p-cataluxe-luxury-tee-white",
+      "slug": "cataluxe-luxury-tee-white",
+      "name": "CATALUXE Luxury Tee White",
+      "color": "White",
+      "description": "CATALUXE Luxury Tee White. White.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 49000,
+      "category": "tops",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/luxury-white.jpg"
+      ],
+      "plate": {
+        "kind": "tee",
+        "swatch": "#f4f1ea",
+        "ink": "#1c1917"
+      },
+      "sizes": [
+        {
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "size": "L",
+          "stock": 4
+        },
+        {
+          "size": "XL",
+          "stock": 4
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:08.000Z"
+    },
+    {
+      "id": "p-cataluxe-luxury-tee",
+      "slug": "cataluxe-luxury-tee",
+      "name": "CATALUXE Luxury Tee",
+      "color": "Brown",
+      "description": "CATALUXE Luxury Tee. Brown.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 49000,
+      "category": "tops",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/luxury-brown.jpg"
+      ],
+      "plate": {
+        "kind": "tee",
+        "swatch": "#6b4a32",
+        "ink": "#f4f1ea"
+      },
+      "sizes": [
+        {
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "size": "L",
+          "stock": 4
+        },
+        {
+          "size": "XL",
+          "stock": 4
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:07.000Z"
+    },
+    {
+      "id": "p-cataluxe-luxury-tee-black",
+      "slug": "cataluxe-luxury-tee-black",
+      "name": "CATALUXE Luxury Tee Black",
+      "color": "Black",
+      "description": "CATALUXE Luxury Tee Black. Black.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 49000,
+      "category": "tops",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/luxury-black.jpg"
+      ],
+      "plate": {
+        "kind": "tee",
+        "swatch": "#161616",
+        "ink": "#f4f1ea"
+      },
+      "sizes": [
+        {
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "size": "L",
+          "stock": 4
+        },
+        {
+          "size": "XL",
+          "stock": 4
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:06.000Z"
+    },
+    {
+      "id": "p-clx-acid-wash",
+      "slug": "clx-acid-wash",
+      "name": "CLX Acid Wash",
+      "color": "Washed",
+      "description": "CLX Acid Wash. Washed.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 49999,
+      "category": "tops",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/acid-wash.jpg"
+      ],
+      "plate": {
+        "kind": "tee",
+        "swatch": "#8a8478",
+        "ink": "#1c1917"
+      },
+      "sizes": [
+        {
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "size": "L",
+          "stock": 4
+        },
+        {
+          "size": "XL",
+          "stock": 4
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:05.000Z"
+    },
+    {
+      "id": "p-clx-cargo-pant",
+      "slug": "clx-cargo-pant",
+      "name": "CLX Cargo Pant",
+      "color": "Black",
+      "description": "CLX Cargo Pant. Black.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 25000,
+      "category": "bottoms",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/cargo.jpg"
+      ],
+      "plate": {
+        "kind": "cargo",
+        "swatch": "#161616",
+        "ink": "#f4f1ea"
+      },
+      "sizes": [
+        {
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "size": "L",
+          "stock": 4
+        },
+        {
+          "size": "XL",
+          "stock": 4
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:04.000Z"
+    },
+    {
+      "id": "p-jorts-by-cataluxe",
+      "slug": "jorts-by-cataluxe",
+      "name": "Jorts By CATALUXE",
+      "color": "Black",
+      "description": "Jorts By CATALUXE. Black.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 29999,
+      "category": "bottoms",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/jorts.jpg"
+      ],
+      "plate": {
+        "kind": "short",
+        "swatch": "#161616",
+        "ink": "#f4f1ea"
+      },
+      "sizes": [
+        {
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "size": "L",
+          "stock": 4
+        },
+        {
+          "size": "XL",
+          "stock": 4
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:03.000Z"
+    },
+    {
+      "id": "p-cataluxe-boxy-tees",
+      "slug": "cataluxe-boxy-tees",
+      "name": "CATALUXE Boxy Tees",
+      "color": "White",
+      "description": "CATALUXE Boxy Tees. White.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 39999,
+      "category": "tops",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/boxy-tees.jpg"
+      ],
+      "plate": {
+        "kind": "tee",
+        "swatch": "#f7f4ef",
+        "ink": "#1c1917"
+      },
+      "sizes": [
+        {
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "size": "L",
+          "stock": 4
+        },
+        {
+          "size": "XL",
+          "stock": 4
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:02.000Z"
+    },
+    {
+      "id": "p-cataluxe-castro-cap",
+      "slug": "cataluxe-castro-cap",
+      "name": "CATALUXE Castro Cap",
+      "color": "Navy / Stone / Black",
+      "description": "CATALUXE Castro Cap. Navy / Stone / Black.",
+      "details": "From the Cataluxe WhatsApp catalog. Confirm the size when you order.",
+      "price": 29999,
+      "category": "accessories",
+      "dropId": "d-house",
+      "images": [
+        "/catalog/castro-cap.jpg"
+      ],
+      "plate": {
+        "kind": "cap",
+        "swatch": "#1d3d66",
+        "ink": "#f4f1ea"
+      },
+      "sizes": [
+        {
+          "size": "OS",
+          "stock": 8
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-12-07T12:00:01.000Z"
+    }
+  ]
+}

@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ISSUE
 
-## Getting Started
+A clothing shop for numbered drops. When new clothes arrive, add them in the studio and they show up on the site.
 
-First, run the development server:
+Prices are in naira. Pay on delivery is Lagos only. Everywhere else is bank transfer.
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://127.0.0.1:4310](http://127.0.0.1:4310).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The studio is [http://127.0.0.1:4310/admin](http://127.0.0.1:4310/admin). The password is `ADMIN_PASSWORD` in `.env.local` (the starter is `issue-studio`). Change it before anyone else can reach the machine.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## When new clothes arrive
 
-## Learn More
+1. Open the studio and sign in.
+2. If this is a new drop, go to Drops, create it, and set the status to Live. The previous live drop moves to the archive.
+3. Go to Pieces, choose Add a piece, upload the photos, set the price and sizes, and save.
+4. Refresh the shop. The piece is on the floor.
 
-To learn more about Next.js, take a look at the following resources:
+Draft pieces stay hidden. A piece on an Upcoming drop stays hidden until that drop is Live.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Make it yours
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Name, email, city, and bank account: `src/lib/brand.ts`
+- Until the bank account is filled in, transfer orders say the studio will email the details.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The catalog is stored in `data/store.json`. Uploaded photos go in `public/uploads`. Run this with `npm run dev` or `npm start` on a machine that keeps those files. A serverless host will not keep new pieces.

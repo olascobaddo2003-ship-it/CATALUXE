@@ -32,6 +32,13 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# catalog written by the studio, and uploaded photos
+/data/*.tmp
+/data/subscribers.json
+/public/uploads/*
+!/public/uploads/.gitkeep
 
 # vercel
 .vercel
