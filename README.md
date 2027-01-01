@@ -2,7 +2,7 @@
 
 A clothing shop for numbered drops. When new clothes arrive, add them in the studio and they show up on the site.
 
-Prices are in naira. Pay on delivery is Lagos only. Everywhere else is bank transfer.
+Prices are in naira. Checkout accepts Paystack and bank transfer.
 
 ## Run it
 
@@ -23,6 +23,25 @@ The studio is [http://127.0.0.1:4310/admin](http://127.0.0.1:4310/admin). The pa
 4. Refresh the shop. The piece is on the floor.
 
 Draft pieces stay hidden. A piece on an Upcoming drop stays hidden until that drop is Live.
+
+## Paystack
+
+Customers can pay with Paystack at checkout. Settlement to your bank account is set in the Paystack dashboard, not in this code. Bank transfer stays available as the other option.
+
+Set these in `.env.local` for local runs, and in the Vercel project Environment Variables for deploys:
+
+- `PAYSTACK_SECRET_KEY` — secret key from Paystack. Keep it on the server. Use `sk_test_...` while testing and `sk_live_...` when you go live.
+- `NEXT_PUBLIC_SITE_URL` — the public site URL with no trailing slash, for example `http://127.0.0.1:4310` locally or `https://your-domain.com` on Vercel.
+
+The checkout redirect flow does not need a Paystack public key.
+
+In the Paystack dashboard, set the webhook URL to:
+
+`https://your-domain.com/api/paystack/webhook`
+
+Paystack will call that path after a successful charge. The site also verifies the payment when the customer returns to `/api/paystack/callback`.
+
+To test, use Paystack test keys and a test card such as `4084 0840 8408 4081`, any future expiry, and CVV `408`. A declined test card is `4084 0800 0000 5408` with CVV `001`. If `PAYSTACK_SECRET_KEY` is missing, checkout keeps bank transfer and shows that online card payment is unavailable.
 
 ## Make it yours
 

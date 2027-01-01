@@ -84,7 +84,7 @@ async function ProductDetails({ params }: { params: PageProps<"/shop/[slug]">["p
             </div>
             <div>
               <dt className="text-[11px] uppercase tracking-[0.18em] text-mute">Payment</dt>
-              <dd className="mt-1 leading-6">Bank transfer. The account details go out with the order number.</dd>
+              <dd className="mt-1 leading-6">Paystack or bank transfer. Transfer details go out with the order number.</dd>
             </div>
           </dl>
         </div>

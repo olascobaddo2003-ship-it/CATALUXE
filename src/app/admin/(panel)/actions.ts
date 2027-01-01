@@ -3,6 +3,7 @@
 import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { isAdmin } from "@/lib/auth";
+import { releaseOrderStock } from "@/lib/orders";
 import { removeUploads, saveImages } from "@/lib/images";
 import { slugify } from "@/lib/format";
 import { updateStore } from "@/lib/store";
@@ -233,11 +234,7 @@ export async function setOrderStatus(formData: FormData) {
     const order = store.orders.find((item) => item.id === id);
     if (!order || order.status === "cancelled" || order.status === "delivered" || order.status === status) return;
     if (status === "cancelled") {
-      for (const item of order.items) {
-        const product = store.products.find((entry) => entry.id === item.productId);
-        const size = product?.sizes.find((entry) => entry.size === item.size);
-        if (size) size.stock += item.qty;
-      }
+      releaseOrderStock(store, order);
     }
     order.status = status;
   });

@@ -25,7 +25,11 @@ export default async function OrderAdminPage({ params }: PageProps<"/admin/order
       </p>
       {order.customer.notes ? <p className="mt-4 text-sm text-mute">Note: {order.customer.notes}</p> : null}
       <p className="mt-4 text-xs uppercase tracking-[0.16em]">
-        {order.payment === "pod" ? "Pay on delivery" : "Bank transfer"}
+        {order.payment === "pod"
+          ? "Pay on delivery"
+          : order.payment === "paystack"
+            ? `Paystack · ${order.paymentStatus ?? "pending"}`
+            : "Bank transfer"}
       </p>
       <ul className="mt-8 divide-y divide-line border-y border-line">
         {order.items.map((item) => (
