@@ -28,10 +28,13 @@ Draft pieces stay hidden. A piece on an Upcoming drop stays hidden until that dr
 
 Customers can pay with Paystack at checkout. Settlement to your bank account is set in the Paystack dashboard, not in this code. Bank transfer stays available as the other option.
 
-Set these in `.env.local` for local runs, and in the Vercel project Environment Variables for deploys:
+Set these in `.env.local` for local runs, and in the host Environment Variables for deploys:
 
 - `PAYSTACK_SECRET_KEY` — secret key from Paystack. Keep it on the server. Use `sk_test_...` while testing and `sk_live_...` when you go live.
-- `NEXT_PUBLIC_SITE_URL` — the public site URL with no trailing slash, for example `http://127.0.0.1:4310` locally or `https://your-domain.com` on Vercel.
+- `NEXT_PUBLIC_SITE_URL` — the public site URL with no trailing slash, for example `http://127.0.0.1:4310` locally or `https://your-domain.com` in production.
+- `SITE_URL` — optional runtime copy of the same URL. Set this on shared hosting so Paystack callbacks stay correct even if the public URL was baked in when the laptop built the package.
+
+For Whogohost / Passenger, follow [DEPLOY-WHOGOHOST.md](./DEPLOY-WHOGOHOST.md). Package with `npm run package:host`.
 
 The checkout redirect flow does not need a Paystack public key.
 
@@ -49,3 +52,5 @@ To test, use Paystack test keys and a test card such as `4084 0840 8408 4081`, a
 - Until the bank account is filled in, transfer orders say the studio will email the details.
 
 The catalog is stored in `data/store.json`. Uploaded photos go in `public/uploads`. Run this with `npm run dev` or `npm start` on a machine that keeps those files. A serverless host will not keep new pieces.
+
+On shared hosting, set `DATA_DIR` to a folder outside the app, for example `/home/USER/cataluxe-data`. Orders, products, subscribers, and uploaded photos then survive zip updates.
