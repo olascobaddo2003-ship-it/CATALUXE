@@ -5,8 +5,9 @@ export const metadata: Metadata = { title: "Checkout" };
 
 export default function CheckoutPage() {
   return (
-    <section className="px-5 py-12 lg:px-8 lg:py-16">
-      <h1 className="font-display text-5xl leading-none lg:text-7xl">Checkout</h1>
+    <section className="page-shell py-12 lg:py-16">
+      <p className="kicker">Almost there</p>
+      <h1 className="display mt-3 text-5xl text-navy lg:text-7xl">Checkout</h1>
       <CheckoutForm />
     </section>
   );

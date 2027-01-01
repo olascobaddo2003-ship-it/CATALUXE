@@ -17,15 +17,15 @@ export default async function ShopLayout({ children }: LayoutProps<"/">) {
 
   return (
     <CartProvider>
-      <div className="flex min-h-full flex-col">
+      <div className="flex min-h-full flex-col bg-paper">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:px-3 focus:py-2 focus:text-paper"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-navy focus:px-3 focus:py-2 focus:text-paper"
         >
           Skip to content
         </a>
         <SiteHeader hits={hits} />
-        <main id="main" className="flex-1">
+        <main id="main" className="flex-1 pb-24">
           {children}
         </main>
         <SiteFooter />

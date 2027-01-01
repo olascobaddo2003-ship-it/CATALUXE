@@ -28,8 +28,8 @@ export function AddToBag({ product }: { product: Product }) {
                 setSize(item.size);
                 setNote("");
               }}
-              className={`h-11 min-w-11 border px-3 text-xs uppercase tracking-[0.14em] disabled:cursor-not-allowed disabled:line-through disabled:opacity-40 ${
-                selected ? "border-ink bg-ink text-paper" : "border-line"
+              className={`h-11 min-w-11 border px-3 text-xs uppercase tracking-[0.14em] transition-colors disabled:cursor-not-allowed disabled:line-through disabled:opacity-40 ${
+                selected ? "border-navy bg-navy text-paper" : "border-line bg-card hover:border-navy"
               }`}
             >
               {item.size}
@@ -38,7 +38,7 @@ export function AddToBag({ product }: { product: Product }) {
         })}
       </div>
       {chosen && chosen.stock === 1 ? (
-        <p className="mt-3 text-xs tracking-[0.16em] uppercase">Last one</p>
+        <p className="mt-3 text-xs tracking-[0.16em] text-gold uppercase">Last one</p>
       ) : null}
       <button
         type="button"
@@ -59,11 +59,11 @@ export function AddToBag({ product }: { product: Product }) {
           });
           setNote("Added to bag");
         }}
-        className="mt-6 flex h-12 w-full items-center justify-center bg-orange text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#e06f16] disabled:cursor-not-allowed disabled:bg-line disabled:text-mute"
+        className="btn btn-navy mt-6 w-full disabled:cursor-not-allowed disabled:bg-line disabled:text-mute"
       >
         {soldOut ? "Sold out" : "Add to bag"}
       </button>
-      <p className="mt-3 min-h-5 text-xs uppercase tracking-[0.16em]" aria-live="polite">
+      <p className="mt-3 min-h-5 text-xs uppercase tracking-[0.16em] text-gold" aria-live="polite">
         {note}
       </p>
     </div>

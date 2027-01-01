@@ -16,27 +16,29 @@ export function ProductCard({
   const gone = !product.enquire && stockOf(product.sizes) === 0;
   return (
     <article className="group">
-      <div className="relative aspect-square overflow-hidden bg-[#f5f5f5]">
-        <Link href={`/shop/${product.slug}`} className="absolute inset-0" aria-label={product.name}>
-          <ProductMedia images={product.images} plate={product.plate} alt="" />
+      <div className="media-well relative aspect-[4/5] overflow-hidden">
+        <Link href={`/shop/${product.slug}`} className="absolute inset-0 p-4 sm:p-5" aria-label={product.name}>
+          <span className="relative block h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+            <ProductMedia images={product.images} plate={product.plate} alt="" />
+          </span>
         </Link>
         {gone ? (
-          <span className="pointer-events-none absolute top-3 left-3 bg-white px-2 py-1 text-[10px] font-bold tracking-[0.14em] uppercase">
+          <span className="pointer-events-none absolute top-3 left-3 bg-paper px-2 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase">
             Sold out
           </span>
         ) : fresh ? (
-          <span className="pointer-events-none absolute top-3 left-3 bg-orange px-2 py-1 text-[10px] font-bold tracking-[0.14em] text-white uppercase">
+          <span className="pointer-events-none absolute top-3 left-3 bg-navy px-2 py-1 text-[10px] font-semibold tracking-[0.16em] text-paper uppercase">
             New
           </span>
         ) : null}
         <FavoriteButton product={product} className="absolute top-3 right-3" />
       </div>
-      <Link href={`/shop/${product.slug}`} className="block">
-        <p className="mt-3 text-[11px] text-[#8a8a8a]">{brand.name}</p>
-        <p className="mt-1 text-[12px] leading-5 font-bold tracking-[0.04em] uppercase group-hover:text-orange">
+      <Link href={`/shop/${product.slug}`} className="block pt-3">
+        <p className="text-[10px] tracking-[0.16em] text-mute uppercase">{brand.name}</p>
+        <p className="mt-1 text-[12px] leading-5 font-semibold tracking-[0.06em] uppercase transition-colors group-hover:text-gold">
           {product.name}
         </p>
-        <p className="mt-1 text-[13px] font-semibold">
+        <p className="mt-1 text-[13px] text-navy">
           {product.enquire ? "Price on request" : formatMoney(product.price)}
         </p>
       </Link>

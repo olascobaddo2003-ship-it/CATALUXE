@@ -60,29 +60,32 @@ export default async function HomePage() {
     <>
       <HomeHero slides={slides} />
 
-      <ul className="grid bg-navy text-white sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid border-y border-line bg-card sm:grid-cols-2 lg:grid-cols-4">
         {promises.map((item) => (
-          <li key={item.title} className="flex items-center gap-4 border-white/15 px-6 py-5 sm:border-r sm:last:border-r-0">
+          <li
+            key={item.title}
+            className="flex items-center gap-4 border-line px-6 py-6 sm:border-r sm:last:border-r-0"
+          >
             <PromiseIcon name={item.icon} />
             <div>
-              <p className="text-[12px] font-bold tracking-[0.08em] uppercase">{item.title}</p>
-              <p className="mt-0.5 text-[13px] text-white/70">{item.detail}</p>
+              <p className="text-[11px] font-semibold tracking-[0.16em] uppercase">{item.title}</p>
+              <p className="mt-0.5 text-[13px] text-mute">{item.detail}</p>
             </div>
           </li>
         ))}
       </ul>
 
-      <div className="overflow-hidden bg-[#fff8f2]">
+      <div className="overflow-hidden border-b border-line bg-paper">
         <div className="marquee flex w-max">
           {[0, 1].map((copy) => (
             <ul key={copy} className="flex shrink-0 items-center">
               {ticker.map((line) => (
                 <li
                   key={`${copy}-${line}`}
-                  className="flex items-center gap-3 px-3 py-2.5 text-[11px] font-semibold tracking-[0.16em] text-navy uppercase"
+                  className="flex items-center gap-3 px-4 py-3 text-[11px] font-semibold tracking-[0.18em] text-navy uppercase"
                 >
-                  <span className="text-orange" aria-hidden="true">
-                    ●
+                  <span className="text-gold" aria-hidden="true">
+                    ◆
                   </span>
                   {line}
                 </li>
@@ -93,23 +96,20 @@ export default async function HomePage() {
       </div>
 
       {arrivals.length ? (
-        <section className="px-4 py-14 sm:px-6 lg:px-10 lg:py-16">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <section className="page-shell py-16 lg:py-20">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[12px] font-bold tracking-[0.18em] text-orange uppercase">Just landed</p>
-              <h2 className="mt-2 font-display text-4xl lg:text-5xl">New arrivals</h2>
-              <p className="mt-2 max-w-xl text-sm text-[#666]">
+              <p className="kicker">Just landed</p>
+              <h2 className="display mt-3 text-4xl text-navy lg:text-5xl">New arrivals</h2>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-mute">
                 Fresh pieces from the house, ready to order.
               </p>
             </div>
-            <Link
-              href="/shop"
-              className="inline-flex h-10 items-center border border-orange px-5 text-[12px] font-bold tracking-[0.12em] text-orange uppercase"
-            >
+            <Link href="/shop" className="btn btn-ghost">
               View all new arrivals
             </Link>
           </div>
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-6">
             {arrivals.map((product) => (
               <li key={product.id}>
                 <ProductCard product={product} fresh />
@@ -120,61 +120,61 @@ export default async function HomePage() {
       ) : null}
 
       {tiles.length ? (
-        <section className="bg-[#fafafa] px-4 py-14 sm:px-6 lg:px-10 lg:py-16">
-          <p className="text-[12px] font-bold tracking-[0.18em] text-orange uppercase">Shop by category</p>
-          <h2 className="mt-2 font-display text-4xl lg:text-5xl">Find what defines you</h2>
-          <ul className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {tiles.map((tile) => (
-              <li key={tile.id}>
-                <Link href={`/shop?category=${tile.id}`} className="group block bg-white">
-                  <span className="relative block aspect-[4/5] bg-[#f3f3f3]">
-                    <ProductMedia images={tile.product!.images} plate={tile.product!.plate} alt="" />
-                  </span>
-                  <span className="block px-4 py-4">
-                    <span className="block font-display text-2xl">{tile.label}</span>
-                    <span className="mt-1 block text-sm text-[#666]">
-                      {tile.count} {tile.count === 1 ? "piece" : "pieces"}
+        <section className="border-y border-line bg-card">
+          <div className="page-shell py-16 lg:py-20">
+            <p className="kicker">Shop by category</p>
+            <h2 className="display mt-3 text-4xl text-navy lg:text-5xl">Find what defines you</h2>
+            <ul className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+              {tiles.map((tile) => (
+                <li key={tile.id}>
+                  <Link href={`/shop?category=${tile.id}`} className="group block">
+                    <span className="media-well relative block aspect-[4/5] overflow-hidden">
+                      <span className="absolute inset-5 transition-transform duration-500 group-hover:scale-[1.04]">
+                        <ProductMedia images={tile.product!.images} plate={tile.product!.plate} alt="" />
+                      </span>
                     </span>
-                    <span className="mt-3 block text-[12px] font-bold tracking-[0.12em] text-orange uppercase">
-                      Shop now
+                    <span className="block pt-4">
+                      <span className="block font-display text-2xl text-navy lg:text-3xl">{tile.label}</span>
+                      <span className="mt-1 block text-sm text-mute">
+                        {tile.count} {tile.count === 1 ? "piece" : "pieces"}
+                      </span>
+                      <span className="mt-3 block text-[11px] font-semibold tracking-[0.16em] text-gold uppercase">
+                        Shop now
+                      </span>
                     </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       ) : null}
 
       {edit ? (
-        <section className="grid bg-[#111] text-white lg:grid-cols-2">
-          <Link href={`/shop/${edit.slug}`} className="relative min-h-[420px] bg-[#1c1c1c]">
+        <section className="grid bg-navy text-paper lg:grid-cols-2">
+          <Link href={`/shop/${edit.slug}`} className="media-well relative min-h-[420px]">
             <span className="sr-only">{edit.name}</span>
-            <span className="absolute inset-8">
+            <span className="absolute inset-8 lg:inset-12">
               <ProductMedia images={edit.images} plate={edit.plate} alt="" sizes="(min-width: 1024px) 50vw, 100vw" />
             </span>
           </Link>
-          <div className="flex flex-col justify-center px-6 py-14 lg:px-16">
-            <p className="text-[12px] font-bold tracking-[0.18em] text-orange uppercase">From the house</p>
-            <h2 className="mt-3 font-display text-4xl lg:text-6xl">{edit.name}</h2>
-            <p className="mt-3 text-sm tracking-[0.12em] uppercase">{edit.color}</p>
-            <p className="mt-5 text-lg font-semibold">{edit.enquire ? "Price on request" : formatMoney(edit.price)}</p>
-            <Link
-              href={`/shop/${edit.slug}`}
-              className="mt-8 inline-flex h-11 w-fit items-center bg-orange px-6 text-[12px] font-bold tracking-[0.14em] text-white uppercase"
-            >
+          <div className="pinstripe-navy flex flex-col justify-center px-6 py-14 lg:px-16">
+            <p className="text-[11px] font-semibold tracking-[0.2em] text-gold-bright uppercase">From the house</p>
+            <h2 className="display mt-4 text-4xl lg:text-6xl">{edit.name}</h2>
+            <p className="mt-4 text-sm tracking-[0.14em] text-paper/70 uppercase">{edit.color}</p>
+            <p className="mt-5 text-lg">{edit.enquire ? "Price on request" : formatMoney(edit.price)}</p>
+            <Link href={`/shop/${edit.slug}`} className="btn btn-gold mt-8 w-fit">
               Shop this piece
             </Link>
           </div>
         </section>
       ) : null}
-
     </>
   );
 }
 
 function PromiseIcon({ name }: { name: (typeof promises)[number]["icon"] }) {
-  const common = "h-7 w-7 shrink-0 text-orange";
+  const common = "h-7 w-7 shrink-0 text-gold";
   if (name === "shield") {
     return (
       <svg viewBox="0 0 24 24" className={common} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">

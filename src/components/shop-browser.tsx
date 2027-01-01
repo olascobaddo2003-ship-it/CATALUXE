@@ -46,18 +46,18 @@ function ShopResults({
   };
 
   return (
-    <section className="px-6 py-12 lg:px-10 lg:py-16">
-      <div className="mb-10 flex items-end justify-between gap-6">
+    <section className="page-shell py-12 lg:py-16">
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="text-[12px] font-bold tracking-[0.16em] text-orange uppercase">Cataluxe</p>
-          <h1 className="mt-2 font-display text-5xl lg:text-6xl">{label}</h1>
-          {query ? <p className="mt-2 text-sm text-mute">Results for “{query}”</p> : null}
+          <p className="kicker">Cataluxe</p>
+          <h1 className="display mt-3 text-5xl text-navy lg:text-6xl">{label}</h1>
+          {query ? <p className="mt-3 text-sm text-mute">Results for “{query}”</p> : null}
         </div>
-        <p className="text-sm text-mute">
+        <p className="text-sm tracking-[0.08em] text-mute uppercase">
           {visible.length} {visible.length === 1 ? "piece" : "pieces"}
         </p>
       </div>
-      <div className="mb-12 flex gap-6 overflow-x-auto">
+      <div className="mb-12 flex gap-2 overflow-x-auto pb-1">
         <Filter href={hrefFor("all")} label="All" active={category === "all"} />
         {CATEGORIES.map((item) => (
           <Filter key={item.id} href={hrefFor(item.id)} label={item.label} active={category === item.id} />
@@ -66,7 +66,7 @@ function ShopResults({
       {visible.length === 0 ? (
         <p className="py-20 text-sm text-mute">Nothing in this category yet.</p>
       ) : (
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-12 lg:grid-cols-3 lg:gap-x-6">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-12 lg:grid-cols-3 lg:gap-x-6 xl:grid-cols-4">
           {visible.map((product) => (
             <li key={product.id}>
               <ProductCard product={product} />
@@ -87,8 +87,8 @@ function Filter({ href, label, active }: { href: string; label: string; active: 
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`shrink-0 pb-1 text-[11px] tracking-[0.18em] uppercase ${
-        active ? "border-b-2 border-orange text-ink" : "text-mute"
+      className={`shrink-0 border px-4 py-2 text-[11px] tracking-[0.16em] uppercase transition-colors ${
+        active ? "border-navy bg-navy text-paper" : "border-line bg-card text-mute hover:border-navy hover:text-navy"
       }`}
     >
       {label}

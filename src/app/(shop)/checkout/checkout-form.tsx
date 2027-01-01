@@ -8,8 +8,7 @@ import { STATES } from "@/lib/states";
 import { useCart } from "@/components/cart-provider";
 import { placeOrder } from "./actions";
 
-const field =
-  "mt-2 h-12 w-full border border-line bg-transparent px-3 text-sm outline-none focus:border-ink";
+const field = "field";
 const label = "block text-[11px] uppercase tracking-[0.18em] text-mute";
 
 function subscribeToNothing() {
@@ -39,15 +38,15 @@ export function CheckoutForm() {
   }
 
   return (
-    <form action={action} className="mt-10 grid gap-12 lg:grid-cols-12">
+    <form action={action} className="mt-10 grid gap-10 lg:grid-cols-12">
       <div className="space-y-8 lg:col-span-7">
         {state && !state.ok ? (
-          <p role="alert" className="border border-heat px-4 py-3 text-sm">
+          <p role="alert" className="border border-navy bg-card px-4 py-3 text-sm">
             {state.error}
           </p>
         ) : null}
-        <fieldset className="grid gap-5 sm:grid-cols-2">
-          <legend className="mb-4 text-xs uppercase tracking-[0.2em]">Delivery</legend>
+        <fieldset className="panel grid gap-5 p-5 sm:grid-cols-2 sm:p-6">
+          <legend className="mb-1 px-1 text-xs uppercase tracking-[0.2em]">Delivery</legend>
           <label className={`${label} sm:col-span-2`}>
             Full name
             <input name="name" required autoComplete="name" className={field} />
@@ -87,10 +86,10 @@ export function CheckoutForm() {
           </label>
         </fieldset>
 
-        <fieldset>
-          <legend className="text-xs uppercase tracking-[0.2em]">Payment</legend>
+        <fieldset className="panel p-5 sm:p-6">
+          <legend className="px-1 text-xs uppercase tracking-[0.2em]">Payment</legend>
           <input type="hidden" name="payment" value="transfer" />
-          <p className="mt-4 max-w-md text-sm leading-6">
+          <p className="mt-4 max-w-md text-sm leading-6 text-ink/80">
             {bankReady()
               ? "Bank transfer. Account details land on the confirmation. Use the order number as the reference."
               : "Bank transfer. We'll email the account and ask you to quote the order number."}
@@ -98,8 +97,9 @@ export function CheckoutForm() {
         </fieldset>
       </div>
 
-      <aside className="h-fit border border-line p-5 lg:col-span-4 lg:col-start-9">
-        <ul className="space-y-3 text-sm">
+      <aside className="panel h-fit p-6 lg:col-span-4 lg:col-start-9">
+        <p className="kicker">Order</p>
+        <ul className="mt-4 space-y-3 text-sm">
           {lines.map((line) => (
             <li key={`${line.productId}-${line.size}`} className="flex justify-between gap-4">
               <span>
@@ -124,7 +124,7 @@ export function CheckoutForm() {
             <dt>Shipping</dt>
             <dd className="tabular-nums">{shipping === 0 ? "Free" : formatMoney(shipping)}</dd>
           </div>
-          <div className="flex justify-between pt-2 text-base">
+          <div className="flex justify-between pt-2 text-base text-navy">
             <dt>Total</dt>
             <dd className="tabular-nums">{formatMoney(subtotal + shipping)}</dd>
           </div>
@@ -136,11 +136,7 @@ export function CheckoutForm() {
         ) : (
           <p className="mt-3 text-xs text-mute">Shipping is on the house.</p>
         )}
-        <button
-          type="submit"
-          disabled={pending}
-          className="mt-6 flex h-12 w-full items-center justify-center bg-ink text-xs uppercase tracking-[0.2em] text-paper hover:bg-[#322e29] disabled:opacity-60"
-        >
+        <button type="submit" disabled={pending} className="btn btn-navy mt-6 w-full disabled:opacity-60">
           {pending ? "Placing…" : "Place order"}
         </button>
       </aside>

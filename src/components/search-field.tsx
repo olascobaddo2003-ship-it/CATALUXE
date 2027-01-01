@@ -51,7 +51,7 @@ export function SearchField({
           aria-expanded={show}
           aria-controls="search-suggestions"
           aria-autocomplete="list"
-          className={`rounded-full border border-[#e6e6e6] text-sm outline-none focus:border-navy ${
+          className={`border border-line bg-card text-sm outline-none transition-colors focus:border-navy ${
             wide ? "h-11 w-full px-4" : "h-9 w-44 px-4 lg:w-52"
           }`}
           onChange={(event) => {
@@ -83,42 +83,42 @@ export function SearchField({
         <ul
           id="search-suggestions"
           role="listbox"
-          className={`absolute z-50 mt-2 overflow-hidden rounded-2xl border border-[#ececec] bg-white shadow-[0_12px_40px_rgba(0,0,0,0.12)] ${
+          className={`absolute z-50 mt-2 overflow-hidden border border-line bg-card shadow-[0_16px_40px_rgb(22_27_51_/_0.12)] ${
             wide ? "right-0 left-0" : "right-0 w-80"
           }`}
         >
           {matches.length === 0 ? (
-            <li className="px-4 py-3 text-sm text-[#666]">No pieces match “{q.trim()}”.</li>
+            <li className="px-4 py-3 text-sm text-mute">No pieces match “{q.trim()}”.</li>
           ) : (
             matches.map((hit, index) => (
               <li key={hit.slug} role="option" aria-selected={index === active}>
                 <button
                   type="button"
-                  className={`flex w-full items-center gap-3 px-3 py-2 text-left ${index === active ? "bg-[#f7f7f7]" : ""}`}
+                  className={`flex w-full items-center gap-3 px-3 py-2 text-left ${index === active ? "bg-paper" : ""}`}
                   onMouseEnter={() => setActive(index)}
                   onMouseDown={(event) => {
                     event.preventDefault();
                     go(hit.slug);
                   }}
                 >
-                  <span className="relative h-12 w-12 shrink-0 overflow-hidden bg-[#f5f5f5]">
+                  <span className="media-well relative h-12 w-12 shrink-0 overflow-hidden">
                     {hit.image ? (
-                      <Image src={hit.image} alt="" width={96} height={96} className="h-full w-full object-contain" />
+                      <Image src={hit.image} alt="" width={96} height={96} className="h-full w-full object-contain p-1" />
                     ) : null}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[12px] font-bold tracking-[0.04em] uppercase">{hit.name}</span>
-                    <span className="block truncate text-[12px] text-[#777]">{hit.color}</span>
+                    <span className="block truncate text-[12px] font-semibold tracking-[0.04em] uppercase">{hit.name}</span>
+                    <span className="block truncate text-[12px] text-mute">{hit.color}</span>
                   </span>
-                  <span className="shrink-0 text-[13px] font-semibold">{formatMoney(hit.price)}</span>
+                  <span className="shrink-0 text-[13px]">{formatMoney(hit.price)}</span>
                 </button>
               </li>
             ))
           )}
-          <li className="border-t border-[#f0f0f0]">
+          <li className="border-t border-line">
             <button
               type="button"
-              className="block w-full px-4 py-3 text-left text-[12px] font-bold tracking-[0.08em] text-orange uppercase"
+              className="block w-full px-4 py-3 text-left text-[11px] font-semibold tracking-[0.14em] text-gold uppercase"
               onMouseDown={(event) => {
                 event.preventDefault();
                 setOpen(false);

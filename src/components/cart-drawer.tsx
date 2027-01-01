@@ -26,20 +26,20 @@ export function CartDrawer() {
       <button
         type="button"
         aria-label="Close bag"
-        className="absolute inset-0 bg-ink/40"
+        className="absolute inset-0 bg-navy/45"
         onClick={() => setOpen(false)}
       />
       <aside className="absolute top-0 right-0 flex h-full w-full max-w-md flex-col bg-paper shadow-2xl">
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <p className="text-xs uppercase tracking-[0.18em]">Bag</p>
-          <button type="button" className="text-xs uppercase tracking-[0.18em]" onClick={() => setOpen(false)}>
+          <button type="button" className="text-xs uppercase tracking-[0.18em] hover:text-gold" onClick={() => setOpen(false)}>
             Close
           </button>
         </div>
         {lines.length === 0 ? (
           <div className="flex flex-1 flex-col items-start justify-center px-5">
-            <p className="font-display text-4xl">Empty</p>
-            <Link href="/shop" className="mt-6 text-xs uppercase tracking-[0.18em] underline underline-offset-4" onClick={() => setOpen(false)}>
+            <p className="display text-4xl text-navy">Empty</p>
+            <Link href="/shop" className="btn btn-navy mt-6" onClick={() => setOpen(false)}>
               Shop the drop
             </Link>
           </div>
@@ -51,10 +51,10 @@ export function CartDrawer() {
                   <Link
                     href={`/shop/${line.slug}`}
                     onClick={() => setOpen(false)}
-                    className="relative block h-28 w-24 shrink-0 overflow-hidden bg-card"
+                    className="media-well relative block h-28 w-24 shrink-0 overflow-hidden"
                   >
                     {line.image ? (
-                      <Image src={line.image} alt="" fill sizes="96px" className="object-cover" />
+                      <Image src={line.image} alt="" fill sizes="96px" className="object-contain p-2" />
                     ) : (
                       <PlateArt plate={line.plate} label={line.name} />
                     )}
@@ -73,7 +73,7 @@ export function CartDrawer() {
                         <select
                           value={line.qty}
                           onChange={(event) => setQty(line.productId, line.size, Number(event.target.value))}
-                          className="h-8 border border-line bg-transparent px-2"
+                          className="h-8 border border-line bg-card px-2"
                         >
                           {Array.from({ length: line.max }, (_, index) => index + 1).map((qty) => (
                             <option key={qty} value={qty}>
@@ -84,7 +84,7 @@ export function CartDrawer() {
                       </label>
                       <button
                         type="button"
-                        className="text-xs uppercase tracking-[0.14em] text-mute"
+                        className="text-xs uppercase tracking-[0.14em] text-mute hover:text-navy"
                         onClick={() => remove(line.productId, line.size)}
                       >
                         Remove
@@ -100,11 +100,7 @@ export function CartDrawer() {
                 <span className="tabular-nums">{formatMoney(subtotal)}</span>
               </div>
               <p className="mt-2 text-xs text-mute">Shipping is calculated at checkout.</p>
-              <Link
-                href="/checkout"
-                onClick={() => setOpen(false)}
-                className="mt-5 flex h-12 items-center justify-center bg-ink text-xs uppercase tracking-[0.2em] text-paper hover:bg-[#322e29]"
-              >
+              <Link href="/checkout" onClick={() => setOpen(false)} className="btn btn-navy mt-5 w-full">
                 Checkout
               </Link>
             </div>

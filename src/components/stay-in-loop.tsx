@@ -8,11 +8,11 @@ export function StayInLoop() {
   const [state, action, pending] = useActionState(joinList, null);
 
   return (
-    <section className="bg-navy text-white">
-      <div className="flex flex-col gap-5 px-6 py-8 lg:flex-row lg:items-center lg:gap-8 lg:px-10">
+    <section className="bg-navy text-paper">
+      <div className="page-shell flex flex-col gap-5 py-10 lg:flex-row lg:items-center lg:gap-8">
         <div className="shrink-0 lg:w-64">
-          <h2 className="text-[15px] font-bold tracking-[0.12em] uppercase">Stay in the loop</h2>
-          <p className="mt-1 text-sm text-white/75">New clothes, as they arrive at the house.</p>
+          <h2 className="font-display text-3xl leading-none">Stay in the loop</h2>
+          <p className="mt-2 text-sm text-paper/75">New clothes, as they arrive at the house.</p>
         </div>
         {state?.ok ? (
           <p className="text-sm">You&apos;re on the list. We&apos;ll write when new clothes land.</p>
@@ -27,13 +27,9 @@ export function StayInLoop() {
               type="email"
               required
               placeholder="Enter your email address"
-              className="h-12 min-w-0 flex-1 bg-white px-4 text-sm text-ink outline-none"
+              className="h-12 min-w-0 flex-1 bg-paper px-4 text-sm text-ink outline-none"
             />
-            <button
-              type="submit"
-              disabled={pending}
-              className="h-12 shrink-0 bg-orange px-5 text-[12px] font-bold tracking-[0.12em] text-white uppercase disabled:opacity-70"
-            >
+            <button type="submit" disabled={pending} className="btn btn-gold h-12 shrink-0 disabled:opacity-70">
               {pending ? "Sending" : "Subscribe"}
             </button>
           </form>
@@ -47,7 +43,7 @@ export function StayInLoop() {
           </Circle>
         </div>
       </div>
-      {state && !state.ok ? <p className="px-6 pb-4 text-sm text-orange lg:px-10">{state.error}</p> : null}
+      {state && !state.ok ? <p className="page-shell pb-4 text-sm text-gold-bright">{state.error}</p> : null}
     </section>
   );
 }
@@ -59,7 +55,7 @@ function Circle({ href, label, children }: { href: string; label: string; childr
       target="_blank"
       rel="noreferrer"
       aria-label={label}
-      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/40"
+      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-paper/35 transition-colors hover:border-gold-bright hover:text-gold-bright"
     >
       {children}
     </a>

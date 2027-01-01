@@ -14,10 +14,10 @@ export default async function OrderPage({ params }: PageProps<"/order/[id]">) {
   if (!order) notFound();
 
   return (
-    <article className="px-5 py-12 lg:px-8 lg:py-16">
-      <p className="text-[11px] uppercase tracking-[0.22em] text-heat">Order placed</p>
-      <h1 className="mt-3 font-display text-5xl leading-none lg:text-7xl">{order.number}</h1>
-      <p className="mt-4 max-w-lg text-sm leading-6">
+    <article className="page-shell py-12 lg:py-16">
+      <p className="kicker">Order placed</p>
+      <h1 className="display mt-3 text-5xl text-navy lg:text-7xl">{order.number}</h1>
+      <p className="mt-4 max-w-lg text-sm leading-6 text-ink/80">
         {order.payment === "pod"
           ? `We'll call ${order.customer.phone} before the rider leaves. Have ${formatMoney(order.total)} ready.`
           : bankReady()
@@ -26,7 +26,7 @@ export default async function OrderPage({ params }: PageProps<"/order/[id]">) {
       </p>
 
       {order.payment === "transfer" && bankReady() ? (
-        <dl className="mt-8 max-w-sm space-y-2 border border-line p-5 text-sm">
+        <dl className="panel mt-8 max-w-sm space-y-2 p-5 text-sm">
           <div className="flex justify-between gap-4">
             <dt className="text-mute">Bank</dt>
             <dd>{brand.bank.bankName}</dd>
@@ -68,7 +68,7 @@ export default async function OrderPage({ params }: PageProps<"/order/[id]">) {
           <dt>Shipping to {order.customer.city}</dt>
           <dd className="tabular-nums">{order.shipping === 0 ? "Free" : formatMoney(order.shipping)}</dd>
         </div>
-        <div className="flex justify-between text-base">
+        <div className="flex justify-between text-base text-navy">
           <dt>Total</dt>
           <dd className="tabular-nums">{formatMoney(order.total)}</dd>
         </div>
@@ -76,7 +76,7 @@ export default async function OrderPage({ params }: PageProps<"/order/[id]">) {
       <p className="mt-8 text-sm text-mute">
         {order.customer.address}, {order.customer.city}, {order.customer.state}
       </p>
-      <Link href="/shop" className="mt-8 inline-flex text-xs uppercase tracking-[0.18em] underline underline-offset-4">
+      <Link href="/shop" className="btn btn-ghost mt-8">
         Back to the shop
       </Link>
     </article>
