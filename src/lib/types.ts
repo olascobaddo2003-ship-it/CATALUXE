@@ -85,12 +85,20 @@ export type OrderItem = {
   price: number;
 };
 
+export type PaymentMethod = "pod" | "transfer" | "paystack";
+export type PaymentStatus = "pending" | "paid" | "failed";
+
 export type Order = {
   id: string;
   number: string;
   createdAt: string;
   status: "placed" | "confirmed" | "shipped" | "delivered" | "cancelled";
-  payment: "pod" | "transfer";
+  payment: PaymentMethod;
+  paymentStatus?: PaymentStatus;
+  paystackReference?: string;
+  paystackReferences?: string[];
+  paidAt?: string;
+  stockReleased?: boolean;
   customer: {
     name: string;
     email: string;
@@ -114,6 +122,6 @@ export type Store = {
 };
 
 export type ActionState =
-  | { ok: true; id?: string }
+  | { ok: true; id?: string; redirect?: string }
   | { ok: false; error: string }
   | null;

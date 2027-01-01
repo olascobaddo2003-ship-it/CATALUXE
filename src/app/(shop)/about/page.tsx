@@ -18,7 +18,7 @@ export default function AboutPage() {
             arrive at the house, and every order is delivered across Nigeria.
           </p>
           <p>
-            Payment is by bank transfer. The account details go out with the order number. Shipping is free over
+            Pay with Paystack or bank transfer. Transfer details go out with the order number. Shipping is free over
             ₦150,000.
           </p>
         </div>

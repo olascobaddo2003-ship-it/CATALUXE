@@ -2,12 +2,25 @@
 
 import { revalidatePath, updateTag } from "next/cache";
 import { shippingFee } from "@/lib/format";
+import { attachPaystackReference, releaseOrderStock } from "@/lib/orders";
+import {
+  initializePaystackTransaction,
+  nairaToKobo,
+  newPaystackReference,
+  paystackReady,
+  siteUrl,
+} from "@/lib/paystack";
 import { STATES } from "@/lib/states";
 import { updateStore } from "@/lib/store";
 import type { ActionState, Order, OrderItem } from "@/lib/types";
 
 function text(formData: FormData, key: string, max: number) {
   return String(formData.get(key) ?? "").trim().slice(0, max);
+}
+
+function publishCatalog() {
+  updateTag("catalog");
+  revalidatePath("/", "layout");
 }
 
 export async function placeOrder(_prev: ActionState, formData: FormData): Promise<ActionState> {
@@ -26,7 +39,12 @@ export async function placeOrder(_prev: ActionState, formData: FormData): Promis
   if (address.length < 6) return { ok: false, error: "Add a delivery address." };
   if (city.length < 2) return { ok: false, error: "Add a city." };
   if (!STATES.includes(state as (typeof STATES)[number])) return { ok: false, error: "Choose a state." };
-  if (payment !== "transfer") return { ok: false, error: "Payment is by bank transfer." };
+  if (payment !== "transfer" && payment !== "paystack") {
+    return { ok: false, error: "Choose Paystack or bank transfer." };
+  }
+  if (payment === "paystack" && !paystackReady()) {
+    return { ok: false, error: "Paystack is not available right now. Pay by bank transfer." };
+  }
 
   const ids = formData.getAll("productId").map(String);
   const sizes = formData.getAll("size").map(String);
@@ -36,6 +54,8 @@ export async function placeOrder(_prev: ActionState, formData: FormData): Promis
   }
 
   let orderId = "";
+  let orderNumber = "";
+  let orderTotal = 0;
   let failure = "";
 
   await updateStore((store) => {
@@ -87,7 +107,8 @@ export async function placeOrder(_prev: ActionState, formData: FormData): Promis
       number: `CLX-${store.seq}`,
       createdAt: new Date().toISOString(),
       status: "placed",
-      payment: "transfer",
+      payment: payment === "paystack" ? "paystack" : "transfer",
+      paymentStatus: payment === "paystack" ? "pending" : undefined,
       customer: { name, email, phone, address, city, state, notes },
       items,
       subtotal,
@@ -96,10 +117,41 @@ export async function placeOrder(_prev: ActionState, formData: FormData): Promis
     };
     store.orders.unshift(order);
     orderId = order.id;
+    orderNumber = order.number;
+    orderTotal = order.total;
   });
 
   if (failure || !orderId) return { ok: false, error: failure || "Could not place the order." };
-  updateTag("catalog");
-  revalidatePath("/", "layout");
-  return { ok: true, id: orderId };
+  publishCatalog();
+
+  if (payment !== "paystack") return { ok: true, id: orderId };
+
+  const reference = newPaystackReference(orderNumber);
+  try {
+    const started = await initializePaystackTransaction({
+      email,
+      amountKobo: nairaToKobo(orderTotal),
+      reference,
+      callbackUrl: `${siteUrl()}/api/paystack/callback`,
+      metadata: {
+        order_id: orderId,
+        order_number: orderNumber,
+        custom_fields: [
+          { display_name: "Order", variable_name: "order_number", value: orderNumber },
+        ],
+      },
+    });
+    await attachPaystackReference(orderId, started.reference || reference);
+    return { ok: true, id: orderId, redirect: started.authorizationUrl };
+  } catch {
+    await updateStore((store) => {
+      const order = store.orders.find((item) => item.id === orderId);
+      if (!order || order.paymentStatus === "paid") return;
+      releaseOrderStock(store, order);
+      order.paymentStatus = "failed";
+      order.status = "cancelled";
+    });
+    publishCatalog();
+    return { ok: false, error: "Paystack could not start this payment. Try again, or pay by bank transfer." };
+  }
 }

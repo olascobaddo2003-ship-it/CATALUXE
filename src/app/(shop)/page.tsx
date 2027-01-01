@@ -7,7 +7,7 @@ import { formatMoney } from "@/lib/format";
 import { CATEGORIES } from "@/lib/types";
 
 const promises = [
-  { title: "Bank transfer", detail: "Before we ship", icon: "shield" },
+  { title: "Paystack or transfer", detail: "Before we ship", icon: "shield" },
   { title: "From the house", detail: "Cataluxe", icon: "tag" },
   { title: "Delivered to you", detail: "Across Nigeria", icon: "truck" },
   { title: "Order on WhatsApp", detail: "Same catalog, in a chat", icon: "chat" },
