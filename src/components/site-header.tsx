@@ -23,19 +23,10 @@ export function SiteHeader({ hits }: { hits: SearchHit[] }) {
 
   return (
     <div className="sticky top-0 z-40">
-      <div className="flex h-9 items-center justify-center gap-5 bg-navy px-4 text-center text-[10px] font-semibold tracking-[0.18em] text-paper uppercase sm:gap-8 sm:text-[11px]">
+      <div className="flex h-9 items-center justify-center gap-2 bg-navy px-2 text-center text-[8px] font-semibold tracking-[0.06em] whitespace-nowrap text-paper uppercase min-[390px]:gap-3 min-[390px]:px-3 min-[390px]:text-[10px] min-[390px]:tracking-[0.12em] sm:gap-8 sm:px-4 sm:text-[11px] sm:tracking-[0.18em]">
         <span>Delivered across Nigeria</span>
-        <span className="hidden h-3 w-px bg-gold-bright/50 sm:block" aria-hidden="true" />
-        <span className="hidden sm:inline">Free shipping over ₦150,000</span>
-        <span className="hidden h-3 w-px bg-gold-bright/50 md:block" aria-hidden="true" />
-        <a
-          href={brand.catalogUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="hidden transition-colors hover:text-gold-bright md:inline"
-        >
-          WhatsApp catalog
-        </a>
+        <span className="h-3 w-px shrink-0 bg-gold-bright/50" aria-hidden="true" />
+        <span>Free shipping over ₦150,000</span>
       </div>
       <header className="border-b border-line bg-paper/92 backdrop-blur-md">
         <div className="page-shell flex h-[76px] items-center gap-4 lg:gap-8">
