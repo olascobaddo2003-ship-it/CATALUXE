@@ -6,6 +6,8 @@
     "dev": "next dev --hostname 127.0.0.1 --port 4310",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1 --port 4310",
+    "start:host": "node server.js",
+    "package:host": "node scripts/package-host.mjs",
     "lint": "eslint"
   },
   "dependencies": {
