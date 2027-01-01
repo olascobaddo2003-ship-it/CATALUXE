@@ -1,14 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #ffffff;
-  --ink: #111111;
-  --heat: #111111;
-  --mute: #6a6a6a;
-  --line: #e6e6e6;
-  --card: #ffffff;
-  --navy: #2a2c72;
-  --orange: #f67f20;
+  --paper: #f4efe4;
+  --ink: #161b33;
+  --heat: #1b2754;
+  --mute: #6d675c;
+  --line: #e0d6c4;
+  --card: #fbf7ef;
+  --navy: #1b2754;
+  --navy-deep: #12182e;
+  --gold: #7c5a2c;
+  --gold-bright: #c4a36a;
+  --orange: #7c5a2c;
+  --cream: #f4efe4;
 }
 
 @theme inline {
@@ -19,7 +23,11 @@
   --color-line: var(--line);
   --color-card: var(--card);
   --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
   --color-orange: var(--orange);
+  --color-cream: var(--cream);
   --font-sans: var(--font-geist);
   --font-display: var(--font-cormorant), "Times New Roman", serif;
 }
@@ -35,17 +43,160 @@ body {
 }
 
 ::selection {
-  background: #f0f0f0;
-  color: var(--ink);
+  background: #e8d7b4;
+  color: var(--navy);
 }
 
 :focus-visible {
-  outline: 1px solid var(--ink);
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 
 ::placeholder {
-  color: #9a9a9a;
+  color: #8d8578;
+}
+
+.pinstripe {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 13px,
+    rgb(27 39 84 / 0.07) 13px,
+    rgb(27 39 84 / 0.07) 14px
+  );
+}
+
+.pinstripe-navy {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 13px,
+    rgb(196 163 106 / 0.12) 13px,
+    rgb(196 163 106 / 0.12) 14px
+  );
+}
+
+.page-shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1400px;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .page-shell {
+    padding-inline: 1.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-shell {
+    padding-inline: 2.5rem;
+  }
+}
+
+.kicker {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.display {
+  font-family: var(--font-cormorant), "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.btn {
+  display: inline-flex;
+  height: 2.875rem;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1.4rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-navy {
+  background: var(--navy);
+  color: var(--paper);
+}
+
+.btn-navy:hover {
+  background: var(--navy-deep);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #fffaf1;
+}
+
+.btn-gold:hover {
+  background: #684a22;
+}
+
+.btn-ghost {
+  border: 1px solid rgb(27 39 84 / 0.28);
+  background: transparent;
+  color: var(--navy);
+}
+
+.btn-ghost:hover {
+  border-color: var(--navy);
+  background: rgb(27 39 84 / 0.04);
+}
+
+.btn-ghost-light {
+  border: 1px solid rgb(244 239 228 / 0.45);
+  background: transparent;
+  color: var(--paper);
+}
+
+.btn-ghost-light:hover {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+.field {
+  margin-top: 0.5rem;
+  height: 3rem;
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding-inline: 0.85rem;
+  font-size: 0.875rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.field:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgb(27 39 84 / 0.08);
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.media-well {
+  background:
+    linear-gradient(180deg, #f7f2e8 0%, #efe6d6 100%);
 }
 
 .marquee {
@@ -53,7 +204,11 @@ body {
 }
 
 .hero-rise {
-  animation: hero-rise 0.45s ease;
+  animation: hero-rise 0.55s ease;
+}
+
+.fade-up {
+  animation: fade-up 0.5s ease both;
 }
 
 @keyframes marquee {
@@ -68,7 +223,18 @@ body {
 @keyframes hero-rise {
   from {
     opacity: 0;
-    transform: translateX(28px);
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -82,7 +248,10 @@ body {
   }
 
   .marquee,
-  .hero-rise {
+  .hero-rise,
+  .fade-up,
+  .btn {
     animation: none;
+    transition: none;
   }
 }

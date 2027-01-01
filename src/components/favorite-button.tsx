@@ -12,7 +12,7 @@ export function FavoriteButton({ product, className = "" }: { product: Product; 
       aria-pressed={on}
       aria-label={on ? `Remove ${product.name} from saved` : `Save ${product.name}`}
       onClick={() => saved.toggle(pieceFrom(product))}
-      className={`z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#3a3a3a] shadow-sm ${on ? "text-orange" : ""} ${className}`}
+      className={`z-10 flex h-9 w-9 items-center justify-center rounded-full bg-paper/95 text-ink shadow-[0_6px_18px_rgb(22_27_51_/_0.08)] transition-colors hover:text-gold ${on ? "text-gold" : ""} ${className}`}
     >
       <Heart on={on} />
     </button>

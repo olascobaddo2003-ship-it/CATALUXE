@@ -26,7 +26,7 @@ export function HomeHero({ slides }: { slides: HeroSlide[] }) {
 
   return (
     <section
-      className="relative bg-[#111] text-white select-none"
+      className="relative overflow-hidden bg-paper text-ink select-none"
       style={{ touchAction: "pan-y" }}
       onPointerDown={(event) => {
         if ((event.target as HTMLElement).closest("a, button")) return;
@@ -42,30 +42,27 @@ export function HomeHero({ slides }: { slides: HeroSlide[] }) {
         else previous();
       }}
     >
-      <div className="grid lg:min-h-[640px] lg:grid-cols-2">
-        <div key={slide.id} className="hero-rise order-2 flex flex-col justify-center px-6 py-12 lg:order-1 lg:px-16 lg:py-16">
-          <p className="text-[12px] font-bold tracking-[0.22em] text-orange uppercase">{slide.kicker}</p>
-          <h1 className="mt-4 max-w-xl font-display text-5xl leading-[0.92] text-white lg:text-7xl">
+      <div className="grid lg:min-h-[680px] lg:grid-cols-2">
+        <div
+          key={slide.id}
+          className="hero-rise pinstripe order-2 flex flex-col justify-center px-6 py-12 lg:order-1 lg:px-16 lg:py-16"
+        >
+          <p className="kicker">{slide.kicker}</p>
+          <h1 className="display mt-5 max-w-xl text-5xl text-navy lg:text-7xl">
             {slide.title}
-            <span className="block text-orange">{slide.accent}</span>
+            <span className="mt-1 block font-display italic text-gold">{slide.accent}</span>
           </h1>
-          <p className="mt-6 max-w-md text-sm leading-7 text-white/80">{slide.text}</p>
+          <p className="mt-6 max-w-md text-sm leading-7 text-mute">{slide.text}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href={slide.href}
-              className="inline-flex h-11 items-center bg-orange px-6 text-[12px] font-bold tracking-[0.14em] text-white uppercase"
-            >
+            <Link href={slide.href} className="btn btn-navy">
               Shop new in
             </Link>
-            <Link
-              href="/shop"
-              className="inline-flex h-11 items-center border border-white/50 px-6 text-[12px] font-bold tracking-[0.14em] uppercase"
-            >
+            <Link href="/shop" className="btn btn-ghost">
               View the collection
             </Link>
           </div>
         </div>
-        <div className="relative order-1 min-h-[460px] bg-[#1a1a1a] lg:order-2 lg:min-h-full">
+        <div className="relative order-1 min-h-[420px] bg-navy lg:order-2 lg:min-h-full">
           <Image
             key={slide.image}
             src={slide.image}
@@ -74,17 +71,20 @@ export function HomeHero({ slides }: { slides: HeroSlide[] }) {
             priority
             unoptimized
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-contain"
+            className="object-cover"
           />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/35 via-transparent to-transparent" />
           {slides.length > 1 ? (
-            <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-2">
+            <div className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 gap-2">
               {slides.map((item, dot) => (
                 <button
                   key={item.id}
                   type="button"
                   aria-label={`Go to slide ${dot + 1}`}
                   onClick={() => setIndex(dot)}
-                  className={`h-2 rounded-full ${dot === index ? "w-6 bg-orange" : "w-2 bg-white/80"}`}
+                  className={`h-1.5 rounded-full transition-all ${
+                    dot === index ? "w-8 bg-gold-bright" : "w-2 bg-paper/80"
+                  }`}
                 />
               ))}
             </div>
@@ -97,7 +97,7 @@ export function HomeHero({ slides }: { slides: HeroSlide[] }) {
             type="button"
             aria-label="Previous slide"
             onClick={previous}
-            className="absolute top-1/2 left-3 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black/30 text-lg md:flex"
+            className="absolute top-1/2 left-4 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-navy/15 bg-paper/90 text-lg text-navy shadow-sm transition-colors hover:border-gold hover:text-gold md:flex"
           >
             ‹
           </button>
@@ -105,7 +105,7 @@ export function HomeHero({ slides }: { slides: HeroSlide[] }) {
             type="button"
             aria-label="Next slide"
             onClick={next}
-            className="absolute top-1/2 right-3 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black/30 text-lg md:flex"
+            className="absolute top-1/2 right-4 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-navy/15 bg-paper/90 text-lg text-navy shadow-sm transition-colors hover:border-gold hover:text-gold md:flex"
           >
             ›
           </button>

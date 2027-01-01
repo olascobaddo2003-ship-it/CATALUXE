@@ -41,34 +41,31 @@ async function ProductDetails({ params }: { params: PageProps<"/shop/[slug]">["p
   const related = products.filter((item) => item.id !== product.id && item.dropId === product.dropId).slice(0, 4);
 
   return (
-    <article className="px-6 py-12 lg:px-16 lg:py-16">
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-20">
+    <article className="page-shell py-10 lg:py-16">
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
           <Gallery images={product.images} plate={product.plate} name={product.name} />
         </div>
-        <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start lg:pt-4">
+        <div className="lg:col-span-5 lg:sticky lg:top-32 lg:self-start">
           {drop ? (
-            <Link
-              href={`/drops/${drop.slug}`}
-              className="text-[11px] tracking-[0.22em] text-mute uppercase"
-            >
+            <Link href={`/drops/${drop.slug}`} className="kicker">
               {drop.name}
             </Link>
           ) : null}
           <div className="mt-3 flex items-start justify-between gap-4">
-            <h1 className="font-display text-4xl leading-tight lg:text-5xl">{product.name}</h1>
+            <h1 className="display text-4xl text-navy lg:text-5xl">{product.name}</h1>
             <FavoriteButton product={product} />
           </div>
           <p className="mt-4 text-sm tracking-[0.14em] text-mute uppercase">{product.color}</p>
-          <p className="mt-4 text-lg">{product.enquire ? "Price on request" : formatMoney(product.price)}</p>
-          <p className="mt-6 max-w-md text-sm leading-7">{product.description}</p>
+          <p className="mt-4 text-xl text-navy">{product.enquire ? "Price on request" : formatMoney(product.price)}</p>
+          <p className="mt-6 max-w-md text-sm leading-7 text-ink/80">{product.description}</p>
           <div className="mt-8">
             {product.enquire ? (
               <a
                 href={whatsappHref(`Hello ${brand.name}, I would like the ${product.name}.`)}
                 target="_blank"
                 rel="noreferrer"
-                className="flex h-12 w-full items-center justify-center border border-ink text-[11px] tracking-[0.2em] uppercase"
+                className="btn btn-ghost w-full"
               >
                 Ask on WhatsApp
               </a>
@@ -76,26 +73,27 @@ async function ProductDetails({ params }: { params: PageProps<"/shop/[slug]">["p
               <AddToBag product={product} />
             )}
           </div>
-          <dl className="mt-10 space-y-4 border-t border-line pt-6 text-sm">
+          <dl className="panel mt-10 space-y-5 p-5 text-sm">
             <div>
               <dt className="text-[11px] uppercase tracking-[0.18em] text-mute">Cloth</dt>
-              <dd className="mt-1">{product.details}</dd>
+              <dd className="mt-1 leading-6">{product.details}</dd>
             </div>
             <div>
               <dt className="text-[11px] uppercase tracking-[0.18em] text-mute">Shipping</dt>
-              <dd className="mt-1">Lagos in 1–3 days, ₦3,500. Other cities 3–6 days, ₦6,500. Free over ₦150,000.</dd>
+              <dd className="mt-1 leading-6">Lagos in 1–3 days, ₦3,500. Other cities 3–6 days, ₦6,500. Free over ₦150,000.</dd>
             </div>
             <div>
               <dt className="text-[11px] uppercase tracking-[0.18em] text-mute">Payment</dt>
-              <dd className="mt-1">Bank transfer. The account details go out with the order number.</dd>
+              <dd className="mt-1 leading-6">Bank transfer. The account details go out with the order number.</dd>
             </div>
           </dl>
         </div>
       </div>
       {related.length ? (
         <section className="mt-20">
-          <h2 className="font-display text-3xl">Also in the collection</h2>
-          <ul className="mt-10 grid grid-cols-2 gap-x-8 gap-y-14 lg:grid-cols-4">
+          <p className="kicker">The collection</p>
+          <h2 className="display mt-3 text-3xl text-navy lg:text-4xl">Also in the collection</h2>
+          <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 lg:grid-cols-4 lg:gap-x-6">
             {related.map((item) => (
               <li key={item.id}>
                 <ProductCard product={item} drop={drop} />

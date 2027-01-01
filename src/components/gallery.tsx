@@ -17,8 +17,10 @@ export function Gallery({
   const [active, setActive] = useState(0);
   return (
     <div>
-      <div className="aspect-square overflow-hidden bg-[#f3f1ed]">
-        <ProductMedia images={images} plate={plate} alt={name} active={active} />
+      <div className="media-well relative aspect-square overflow-hidden">
+        <div className="absolute inset-6 sm:inset-10">
+          <ProductMedia images={images} plate={plate} alt={name} active={active} sizes="(min-width: 1024px) 50vw, 100vw" />
+        </div>
       </div>
       {images.length > 1 ? (
         <div className="mt-3 grid grid-cols-4 gap-3">
@@ -28,11 +30,11 @@ export function Gallery({
               type="button"
               aria-label={`Photo ${index + 1}`}
               onClick={() => setActive(index)}
-              className={`relative aspect-square overflow-hidden border ${
-                index === active ? "border-ink" : "border-transparent"
+              className={`media-well relative aspect-square overflow-hidden border transition-colors ${
+                index === active ? "border-navy" : "border-transparent hover:border-line"
               }`}
             >
-              <Image src={src} alt="" fill sizes="80px" className="object-contain bg-card" />
+              <Image src={src} alt="" fill sizes="80px" className="object-contain p-2" />
             </button>
           ))}
         </div>

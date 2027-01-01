@@ -35,11 +35,11 @@ export function WhatsAppWidget() {
   return (
     <div className="fixed right-4 bottom-4 z-50 flex flex-col items-end gap-3">
       {closed ? null : (
-        <div className="flex max-w-[250px] items-start gap-2 rounded-lg bg-white px-4 py-3 text-[14px] leading-5 text-[#333] shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
+        <div className="hidden max-w-[250px] items-start gap-2 border border-line bg-card px-4 py-3 text-[14px] leading-5 text-ink shadow-[0_10px_30px_rgb(22_27_51_/_0.12)] sm:flex">
           <a href={href} target="_blank" rel="noreferrer">
             Need help with your order? I am here for you.
           </a>
-          <button type="button" aria-label="Close message" onClick={hideNote} className="text-lg leading-none text-[#888]">
+          <button type="button" aria-label="Close message" onClick={hideNote} className="text-lg leading-none text-mute">
             ×
           </button>
         </div>
@@ -49,7 +49,7 @@ export function WhatsAppWidget() {
         target="_blank"
         rel="noreferrer"
         aria-label="Chat on WhatsApp"
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(37,211,102,0.35)]"
+        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(37,211,102,0.35)] transition-transform hover:scale-105"
       >
         <WhatsAppMark />
       </a>
